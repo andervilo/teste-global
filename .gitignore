@@ -1,0 +1,204 @@
+# ============================================
+# GITIGNORE PARA MULTIREPO (BACKEND + FRONTEND)
+# ============================================
+
+# ============================================
+# BACKEND (Spring Boot / Maven / Java)
+# ============================================
+
+# Maven
+backend/target/
+backend/.mvn/
+backend/mvnw
+backend/mvnw.cmd
+
+# Gradle (caso use no futuro)
+backend/.gradle/
+backend/build/
+
+# Java
+*.class
+*.jar
+*.war
+*.ear
+*.log
+*.ctxt
+.mtj.tmp/
+
+# Package Files
+*.zip
+*.tar.gz
+*.rar
+
+# Virtual machine crash logs
+hs_err_pid*
+replay_pid*
+
+# IDE - IntelliJ IDEA
+backend/.idea/
+*.iws
+*.iml
+*.ipr
+backend/out/
+
+# IDE - Eclipse
+backend/.classpath
+backend/.project
+backend/.settings/
+backend/.metadata
+backend/bin/
+backend/tmp/
+
+# IDE - NetBeans
+backend/nbproject/private/
+backend/nbbuild/
+backend/dist/
+backend/nbdist/
+backend/.nb-gradle/
+
+# IDE - VSCode
+backend/.vscode/
+
+# Spring Boot
+backend/HELP.md
+backend/.DS_Store
+
+# Logs
+backend/logs/
+backend/*.log
+
+# Temp files
+backend/*.tmp
+backend/*.temp
+
+# ============================================
+# FRONTEND (Angular / Node.js)
+# ============================================
+
+# Node
+frontend/node_modules/
+frontend/npm-debug.log*
+frontend/yarn-debug.log*
+frontend/yarn-error.log*
+frontend/package-lock.json
+frontend/yarn.lock
+
+# Angular
+frontend/.angular/
+frontend/dist/
+frontend/tmp/
+frontend/out-tsc/
+frontend/bazel-out/
+
+# Build outputs
+frontend/build/
+
+# IDE - VSCode
+frontend/.vscode/*
+!frontend/.vscode/settings.json
+!frontend/.vscode/tasks.json
+!frontend/.vscode/launch.json
+!frontend/.vscode/extensions.json
+frontend/.history/*
+
+# IDE - WebStorm
+frontend/.idea/
+
+# IDE Files
+frontend/*.swp
+frontend/*.swo
+frontend/*~
+frontend/.DS_Store
+
+# Environment files
+frontend/.env
+frontend/.env.local
+frontend/.env.development.local
+frontend/.env.test.local
+frontend/.env.production.local
+
+# Testing
+frontend/coverage/
+frontend/.nyc_output/
+
+# E2E
+frontend/e2e/*.js
+frontend/e2e/*.map
+
+# Miscellaneous
+frontend/.sass-cache/
+frontend/connect.lock
+frontend/typings/
+
+# ============================================
+# DOCKER
+# ============================================
+
+# Docker volumes data (caso exista pasta local)
+pgdata/
+postgres-data/
+**/data/
+
+# ============================================
+# SISTEMA OPERACIONAL
+# ============================================
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Linux
+*~
+.directory
+.Trash-*
+
+# ============================================
+# RAIZ DO PROJETO
+# ============================================
+
+# IDEs na raiz
+.idea/
+.vscode/
+*.iml
+
+# Logs na raiz
+*.log
+
+# Arquivos temporários
+*.tmp
+*.temp
+*.swp
+*.swo
+
+# Backups
+*.bak
+*.backup
+
+# Arquivos de configuração local (não commitar)
+.env
+.env.local
+local.properties
+
+# Target genérico
+target/
+
+# Certificados e chaves (IMPORTANTE: NUNCA commitar!)
+*.pem
+*.key
+*.crt
+*.p12
+*.jks
+
+# Arquivos de credenciais
+*credentials*
+*secret*

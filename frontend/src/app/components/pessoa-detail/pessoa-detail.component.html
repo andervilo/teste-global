@@ -1,0 +1,65 @@
+<div class="detail-container">
+  <h1>Detalhes da Pessoa</h1>
+
+  <div *ngIf="loading" class="loading">Carregando...</div>
+  <div *ngIf="error" class="error">{{ error }}</div>
+
+  <div *ngIf="pessoa && !loading" class="pessoa-card">
+    <div class="pessoa-info">
+      <div class="info-row">
+        <span class="label">ID:</span>
+        <span class="value">{{ pessoa.id }}</span>
+      </div>
+      <div class="info-row">
+        <span class="label">Nome:</span>
+        <span class="value">{{ pessoa.nome }}</span>
+      </div>
+      <div class="info-row">
+        <span class="label">CPF:</span>
+        <span class="value">{{ pessoa.cpf }}</span>
+      </div>
+      <div class="info-row">
+        <span class="label">Data de Nascimento:</span>
+        <span class="value">{{ pessoa.dataNascimento | date: 'dd/MM/yyyy' }}</span>
+      </div>
+      <div class="info-row">
+        <span class="label">Sexo:</span>
+        <span class="value">{{ pessoa.sexo === 'M' ? 'Masculino' : 'Feminino' }}</span>
+      </div>
+      <div class="info-row">
+        <span class="label">Altura:</span>
+        <span class="value">{{ pessoa.altura }} m</span>
+      </div>
+      <div class="info-row">
+        <span class="label">Peso:</span>
+        <span class="value">{{ pessoa.peso }} kg</span>
+      </div>
+    </div>
+
+    <div class="peso-ideal-section">
+      <h3>Cálculo de Peso Ideal</h3>
+      <button (click)="calcularPesoIdeal()" class="btn btn-info">Calcular Peso Ideal</button>
+
+      <div *ngIf="pesoIdeal" class="peso-ideal-result">
+        <div class="result-card">
+          <h4>Resultado:</h4>
+          <p><strong>Peso Ideal:</strong> {{ pesoIdeal.pesoIdeal }} kg</p>
+          <p><strong>Peso Atual:</strong> {{ pessoa.peso }} kg</p>
+          <p><strong>Diferença:</strong>
+            <span [class.negative]="pessoa.peso > pesoIdeal.pesoIdeal"
+                  [class.positive]="pessoa.peso <= pesoIdeal.pesoIdeal">
+              {{ (pessoa.peso - pesoIdeal.pesoIdeal).toFixed(2) }} kg
+            </span>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button (click)="voltar()" class="btn btn-secondary">Voltar</button>
+      <a [routerLink]="['/pessoas', pessoa.id, 'editar']" class="btn btn-warning">Editar</a>
+      <button (click)="deletar()" class="btn btn-danger">Deletar</button>
+    </div>
+  </div>
+</div>
+

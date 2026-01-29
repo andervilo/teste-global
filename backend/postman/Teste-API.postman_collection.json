@@ -1,0 +1,119 @@
+{
+  "info": {
+    "_postman_id": "c7a1f5b5-4e0e-4a83-9b0e-2d4c9f7b9b11",
+    "name": "Teste API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Coleção Postman para a API de Pessoas e cálculo de Peso Ideal"
+  },
+  "item": [
+    {
+      "name": "Pessoas",
+      "item": [
+        {
+          "name": "Criar pessoa",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"João da Silva\",\n  \"dataNascimento\": \"1990-05-10\",\n  \"cpf\": \"123.456.789-09\",\n  \"sexo\": \"M\",\n  \"altura\": 1.75,\n  \"peso\": 80.5\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/pessoas",
+              "host": ["{{baseUrl}}"],
+              "path": ["pessoas"]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "// Salva o id criado como variável de coleção",
+                  "pm.test(\"Status 201\", function () { pm.response.to.have.status(201); });",
+                  "var json = pm.response.json();",
+                  "if (json && json.id) { pm.collectionVariables.set(\"id\", json.id); }"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Listar pessoas",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/pessoas",
+              "host": ["{{baseUrl}}"],
+              "path": ["pessoas"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Buscar pessoa por ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/pessoas/{{id}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["pessoas", "{{id}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Editar pessoa",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"João Atualizado\",\n  \"peso\": 78.2\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/pessoas/{{id}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["pessoas", "{{id}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Deletar pessoa",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{baseUrl}}/pessoas/{{id}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["pessoas", "{{id}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Calcular peso ideal",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/pessoas/{{id}}/peso-ideal",
+              "host": ["{{baseUrl}}"],
+              "path": ["pessoas", "{{id}}", "peso-ideal"]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "id", "value": "1" }
+  ]
+}

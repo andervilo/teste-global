@@ -1,0 +1,95 @@
+<div class="pessoa-list-container">
+  <h1>Listagem de Pessoas</h1>
+
+  <div class="actions">
+    <a routerLink="/pessoas/novo" class="btn btn-primary">Nova Pessoa</a>
+  </div>
+
+  <!-- Filtros -->
+  <div class="filtros">
+    <h3>Filtros</h3>
+    <div class="filtro-form">
+      <div class="form-group">
+        <label>Nome:</label>
+        <input type="text" [(ngModel)]="filtro.nome" (keyup.enter)="buscar()" />
+      </div>
+      <div class="form-group">
+        <label>CPF:</label>
+        <input type="text" [(ngModel)]="filtro.cpf" (keyup.enter)="buscar()" />
+      </div>
+      <div class="form-group">
+        <label>Sexo:</label>
+        <select [(ngModel)]="filtro.sexo">
+          <option [ngValue]="undefined">Todos</option>
+          <option [ngValue]="sexoEnum.M">Masculino</option>
+          <option [ngValue]="sexoEnum.F">Feminino</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Data Nascimento:</label>
+        <input type="date" [(ngModel)]="filtro.dataNascimento" />
+      </div>
+      <div class="form-actions">
+        <button (click)="buscar()" class="btn btn-primary">Buscar</button>
+        <button (click)="limparFiltros()" class="btn btn-secondary">Limpar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading -->
+  <div *ngIf="loading" class="loading">Carregando...</div>
+
+  <!-- Error -->
+  <div *ngIf="error" class="error">{{ error }}</div>
+
+  <!-- Tabela -->
+  <div *ngIf="!loading && pessoas.length > 0" class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nome</th>
+          <th>CPF</th>
+          <th>Data Nascimento</th>
+          <th>Sexo</th>
+          <th>Altura (m)</th>
+          <th>Peso (kg)</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let pessoa of pessoas">
+          <td>{{ pessoa.id }}</td>
+          <td>{{ pessoa.nome }}</td>
+          <td>{{ pessoa.cpf }}</td>
+          <td>{{ pessoa.dataNascimento | date: 'dd/MM/yyyy' }}</td>
+          <td>{{ pessoa.sexo === 'M' ? 'Masculino' : 'Feminino' }}</td>
+          <td>{{ pessoa.altura }}</td>
+          <td>{{ pessoa.peso }}</td>
+          <td class="actions-cell">
+            <a [routerLink]="['/pessoas', pessoa.id]" class="btn btn-info">Ver</a>
+            <a [routerLink]="['/pessoas', pessoa.id, 'editar']" class="btn btn-warning">Editar</a>
+            <button (click)="deletar(pessoa.id)" class="btn btn-danger">Deletar</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Paginação -->
+  <div *ngIf="page && !loading" class="paginacao">
+    <div class="paginacao-info">
+      Página {{ page.number + 1 }} de {{ page.totalPages }} - Total: {{ page.totalElements }} registros
+    </div>
+    <div class="paginacao-buttons">
+      <button (click)="paginaAnterior()" [disabled]="page.first" class="btn btn-secondary">Anterior</button>
+      <button (click)="proximaPagina()" [disabled]="page.last" class="btn btn-secondary">Próxima</button>
+    </div>
+  </div>
+
+  <!-- Mensagem quando não há dados -->
+  <div *ngIf="!loading && pessoas.length === 0" class="no-data">
+    Nenhuma pessoa encontrada.
+  </div>
+</div>
+

@@ -1,0 +1,107 @@
+<div class="form-container">
+  <h1>{{ isEditMode ? 'Editar Pessoa' : 'Nova Pessoa' }}</h1>
+
+  <div *ngIf="loading" class="loading">Carregando...</div>
+  <div *ngIf="error" class="error">{{ error }}</div>
+
+  <form [formGroup]="pessoaForm" (ngSubmit)="salvar()" *ngIf="!loading">
+    <div class="form-group">
+      <label for="nome">Nome: *</label>
+      <input
+        id="nome"
+        type="text"
+        formControlName="nome"
+        [class.invalid]="pessoaForm.get('nome')?.invalid && pessoaForm.get('nome')?.touched"
+      />
+      <div class="error-message" *ngIf="pessoaForm.get('nome')?.invalid && pessoaForm.get('nome')?.touched">
+        <span *ngIf="pessoaForm.get('nome')?.errors?.['required']">Nome é obrigatório</span>
+        <span *ngIf="pessoaForm.get('nome')?.errors?.['maxlength']">Nome não pode ter mais que 150 caracteres</span>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="cpf">CPF: *</label>
+      <input
+        id="cpf"
+        type="text"
+        formControlName="cpf"
+        placeholder="000.000.000-00"
+        [class.invalid]="pessoaForm.get('cpf')?.invalid && pessoaForm.get('cpf')?.touched"
+      />
+      <div class="error-message" *ngIf="pessoaForm.get('cpf')?.invalid && pessoaForm.get('cpf')?.touched">
+        <span *ngIf="pessoaForm.get('cpf')?.errors?.['required']">CPF é obrigatório</span>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="dataNascimento">Data de Nascimento: *</label>
+      <input
+        id="dataNascimento"
+        type="date"
+        formControlName="dataNascimento"
+        [class.invalid]="pessoaForm.get('dataNascimento')?.invalid && pessoaForm.get('dataNascimento')?.touched"
+      />
+      <div class="error-message" *ngIf="pessoaForm.get('dataNascimento')?.invalid && pessoaForm.get('dataNascimento')?.touched">
+        <span *ngIf="pessoaForm.get('dataNascimento')?.errors?.['required']">Data de nascimento é obrigatória</span>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="sexo">Sexo: *</label>
+      <select
+        id="sexo"
+        formControlName="sexo"
+        [class.invalid]="pessoaForm.get('sexo')?.invalid && pessoaForm.get('sexo')?.touched"
+      >
+        <option value="">Selecione</option>
+        <option [value]="sexoEnum.M">Masculino</option>
+        <option [value]="sexoEnum.F">Feminino</option>
+      </select>
+      <div class="error-message" *ngIf="pessoaForm.get('sexo')?.invalid && pessoaForm.get('sexo')?.touched">
+        <span *ngIf="pessoaForm.get('sexo')?.errors?.['required']">Sexo é obrigatório</span>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="altura">Altura (m): *</label>
+      <input
+        id="altura"
+        type="number"
+        step="0.01"
+        formControlName="altura"
+        placeholder="Ex: 1.75"
+        [class.invalid]="pessoaForm.get('altura')?.invalid && pessoaForm.get('altura')?.touched"
+      />
+      <div class="error-message" *ngIf="pessoaForm.get('altura')?.invalid && pessoaForm.get('altura')?.touched">
+        <span *ngIf="pessoaForm.get('altura')?.errors?.['required']">Altura é obrigatória</span>
+        <span *ngIf="pessoaForm.get('altura')?.errors?.['min']">Altura deve ser maior que 0</span>
+        <span *ngIf="pessoaForm.get('altura')?.errors?.['max']">Altura deve ser menor que 3m</span>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="peso">Peso (kg): *</label>
+      <input
+        id="peso"
+        type="number"
+        step="0.1"
+        formControlName="peso"
+        placeholder="Ex: 75.5"
+        [class.invalid]="pessoaForm.get('peso')?.invalid && pessoaForm.get('peso')?.touched"
+      />
+      <div class="error-message" *ngIf="pessoaForm.get('peso')?.invalid && pessoaForm.get('peso')?.touched">
+        <span *ngIf="pessoaForm.get('peso')?.errors?.['required']">Peso é obrigatório</span>
+        <span *ngIf="pessoaForm.get('peso')?.errors?.['min']">Peso deve ser maior que 0</span>
+        <span *ngIf="pessoaForm.get('peso')?.errors?.['max']">Peso deve ser menor que 500kg</span>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary" [disabled]="loading">
+        {{ isEditMode ? 'Atualizar' : 'Criar' }}
+      </button>
+      <button type="button" class="btn btn-secondary" (click)="cancelar()">Cancelar</button>
+    </div>
+  </form>
+</div>
+
