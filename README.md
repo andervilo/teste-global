@@ -111,9 +111,6 @@ O frontend estará disponível em: **http://localhost:4200**
 # Compilar o projeto
 ./mvnw clean package
 
-# Executar testes
-./mvnw test
-
 # Gerar JAR
 ./mvnw clean install
 ```
@@ -126,9 +123,6 @@ npm start
 
 # Build para produção
 npm run build
-
-# Executar testes
-npm test
 
 # Verificar sintaxe
 ng lint
@@ -156,7 +150,6 @@ docker-compose up -d
 ### Backend
 
 As configurações do backend estão em:
-- `backend/src/main/resources/application.properties`
 - `backend/src/main/resources/application.yml`
 
 ### Frontend
@@ -224,6 +217,3 @@ rm -rf node_modules package-lock.json
 npm install
 ```
 
-## 📝 Licença
-
-Este projeto é privado e de uso interno.
